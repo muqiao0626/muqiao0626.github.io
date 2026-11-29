@@ -40,6 +40,11 @@
     "url": "https://muqiao0626.github.io/writing/ai-that-actually-works/"
   },
   {
+    "title": "Why AI Agents Need Scientific Experiments, Not Just Tools",
+    "summary": "Tools expand an agent’s ability to act. Experimental reasoning connects those actions to competing hypotheses, informative evidence, and better decisions.",
+    "url": "https://muqiao0626.github.io/writing/why-ai-agents-need-scientific-experiments-not-just-tools/"
+  },
+  {
     "title": "Why Agentic AI Is Really a Feedback-Control Problem",
     "summary": "Reliable agents need more than tools: observations that change decisions, memory that preserves evidence, and actions that make uncertainty worth resolving.",
     "url": "https://muqiao0626.github.io/writing/why-agentic-ai-is-really-a-feedback-control-problem/"
