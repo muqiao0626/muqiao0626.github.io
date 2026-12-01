@@ -40,6 +40,11 @@
     "url": "https://muqiao0626.github.io/writing/ai-that-actually-works/"
   },
   {
+    "title": "Three generations of a self-improving research loop",
+    "summary": "After three generations, a research loop reached geometric-mean reference-normalized efficiency η of 1.388, compared with 0.771 for a hand-built loop. The result offers a concrete starting point for studying how research procedures can improve through their own revisions.",
+    "url": "https://muqiao0626.github.io/writing/three-generations-of-a-self-improving-research-loop/"
+  },
+  {
     "title": "Why AI Agents Need Scientific Experiments, Not Just Tools",
     "summary": "Tools expand an agent’s ability to act. Experimental reasoning connects those actions to competing hypotheses, informative evidence, and better decisions.",
     "url": "https://muqiao0626.github.io/writing/why-ai-agents-need-scientific-experiments-not-just-tools/"
@@ -86,7 +91,7 @@
   },
   {
     "title": "Synthetic controller search",
-    "summary": "Bounded controller search at 20 evaluations: an initial exploratory study and a five-search replication on fresh noise cases.",
+    "summary": "From bounded PID search to three generations of research-loop revision: measured gains and the next questions for procedure-level improvement.",
     "url": "https://muqiao0626.github.io/projects/synthetic-controller-search/"
   }
 ]

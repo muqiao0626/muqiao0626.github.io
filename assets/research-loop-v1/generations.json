@@ -1,0 +1,80 @@
+[
+  {
+    "generation": 0,
+    "incumbent": "669c6f7a1bc1",
+    "next_incumbent": "0543fabbf8dc",
+    "dev_tasks": [
+      21011,
+      21023,
+      21055,
+      21040,
+      21009,
+      21038,
+      21028,
+      21033
+    ],
+    "val_tasks": [
+      22007,
+      22016,
+      22029,
+      22011,
+      22021,
+      22001
+    ],
+    "accepted": true,
+    "dev_gain": 1.311461,
+    "val_gain": 1.170244
+  },
+  {
+    "generation": 1,
+    "incumbent": "0543fabbf8dc",
+    "next_incumbent": "17c41438ef68",
+    "dev_tasks": [
+      21029,
+      21004,
+      21053,
+      21051,
+      21017,
+      21020,
+      21021,
+      21057
+    ],
+    "val_tasks": [
+      22025,
+      22017,
+      22019,
+      22000,
+      22023,
+      22012
+    ],
+    "accepted": true,
+    "dev_gain": 0.035156,
+    "val_gain": 0.194767
+  },
+  {
+    "generation": 2,
+    "incumbent": "17c41438ef68",
+    "next_incumbent": "ceb63bfce94b",
+    "dev_tasks": [
+      21043,
+      21026,
+      21037,
+      21025,
+      21016,
+      21007,
+      21019,
+      21031
+    ],
+    "val_tasks": [
+      22010,
+      22006,
+      22024,
+      22015,
+      22020,
+      22013
+    ],
+    "accepted": true,
+    "dev_gain": 0.015254,
+    "val_gain": 0.008492
+  }
+]

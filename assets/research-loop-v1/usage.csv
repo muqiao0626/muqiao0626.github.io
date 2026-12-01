@@ -1,0 +1,6 @@
+version,runs,llm_calls,tokens,rollouts,max_run_tokens,runs_over_600k_tokens,refused_replies,unparsed_replies
+L0,12,120,768928,888,99232,0,0,0
+g0,12,116,6733302,4749,643974,3,11,11
+g1,12,114,7007777,4782,630576,3,9,9
+g2,12,113,6640812,4781,632110,4,0,0
+L_H,12,24,254143,4272,32103,0,0,0

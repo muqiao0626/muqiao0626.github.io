@@ -1,0 +1,77 @@
+"""Recompute paired statistics from saved scientific measurements; no simulation."""
+from pathlib import Path
+import csv
+import math
+
+import numpy as np
+
+DATA = Path(__file__).resolve().parent
+VERSIONS = ('L0', 'g0', 'g1', 'g2', 'L_H')
+TASKS = tuple(range(23000, 23012))
+
+
+def load_scores(path=DATA / 'scores.csv'):
+    rows = {}
+    with Path(path).open(newline='') as handle:
+        for row in csv.DictReader(handle):
+            key = (row['version'], int(row['task']))
+            if key in rows:
+                raise ValueError(f'duplicate score: {key}')
+            values = {k: float(row[k]) for k in ('J', 'J_ref', 'eta')}
+            if not all(math.isfinite(x) and x > 0 for x in values.values()):
+                raise ValueError(f'invalid score: {key}')
+            rows[key] = values
+    expected = {(version, task) for version in VERSIONS for task in TASKS}
+    if set(rows) != expected:
+        raise ValueError('scores must contain every version and task exactly once')
+    return rows
+
+
+def paired_summary(gains):
+    gains = np.asarray(gains, dtype=float)
+    if gains.ndim != 1 or not len(gains) or not np.isfinite(gains).all():
+        raise ValueError('gains must be a nonempty finite vector')
+    # Same task bootstrap as the study: one fixed resampling for all comparisons.
+    idx = np.random.default_rng(4300).integers(0, len(gains), size=(10_000, len(gains)))
+    lo, hi = np.percentile(gains[idx].mean(axis=1), [2.5, 97.5])
+    return {'mean': float(gains.mean()), 'ci95': [float(lo), float(hi)]}
+
+
+def compare(rows, version, base='L0'):
+    return paired_summary([math.log(rows[(base, t)]['J'] / rows[(version, t)]['J']) for t in TASKS])
+
+
+def report():
+    rows = load_scores()
+    versions = {}
+    for version in VERSIONS:
+        eta = math.exp(np.mean([math.log(rows[(version, t)]['eta']) for t in TASKS]))
+        versions[version] = {'geomean_eta': eta}
+        if version != 'L0':
+            versions[version]['gain_over_L0'] = compare(rows, version)
+    reactive = {}
+    with (DATA / 'decomposition.csv').open(newline='') as handle:
+        for row in csv.DictReader(handle):
+            if row['condition'] == 'reactive':
+                reactive[(row['version'], int(row['task']))] = {'J': float(row['J'])}
+    return {'study': 'rsi-selfdiag-v1', 'tasks': len(TASKS), 'versions': versions,
+            'primary': compare(rows, 'g2'), 'final_vs_g0': compare(rows, 'g2', 'g0'),
+            'final_vs_hand_built': compare(rows, 'g2', 'L_H'),
+            'reactive_final_vs_L0': compare(reactive, 'g2'),
+            'reactive_final_vs_g0': compare(reactive, 'g2', 'g0'),
+            'reactive_final_vs_hand_built': compare(reactive, 'g2', 'L_H')}
+
+
+if __name__ == '__main__':
+    import json
+    result = report()
+    rows = load_scores()
+    result['eta_intervals'] = {}
+    for version in VERSIONS:
+        stat = paired_summary([math.log(rows[(version,t)]['eta']) for t in TASKS])
+        result['eta_intervals'][version] = {'mean': math.exp(stat['mean']),
+                                           'ci95': [math.exp(x) for x in stat['ci95']]}
+    pair = result['final_vs_hand_built']
+    result['generation_2_vs_hand_built_eta_ratio'] = {'mean': math.exp(pair['mean']),
+                                                    'ci95': [math.exp(x) for x in pair['ci95']]}
+    print(json.dumps(result, indent=2))

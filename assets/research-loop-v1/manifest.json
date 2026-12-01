@@ -1,0 +1,18 @@
+{
+  "study": "rsi-selfdiag-v1",
+  "files": {
+    "comparisons.csv": "044dab4ca08fa3692cb3ba16cf8763e669a8d8f51c0dd453a35dbccc5146f291",
+    "decomposition.csv": "e5c2a7ea8a9aa514f17fc9ab0293a7a81b74a662962e63897aed7d43d5bf6181",
+    "efficiency.json": "59204eb5b029da65a5a7c13afd027fd4c0d68c6cd3b8815dcf9a398979efc6e6",
+    "generation-gains.png": "06e1073af4dd3b79f92257534a5bcd3dec1ec486c306dd58ff73df17f6f99e04",
+    "generation-plot-data.csv": "b571510621ccb4fc8dfa4eee8858aad8ab390c8312630488470dc822bede0377",
+    "generations.json": "4fbbf79f8f676c35af5f69bb8ce20968062509588b9c829af64d14ded41862bc",
+    "protocol.txt": "030f5cbb0be862717892da598f7288ae1d08dfdfdfa8088e5c00b12e124d47f8",
+    "readme.txt": "85c004caad9eb048914ac28f8a3a082a47c6d489d8baeb4c3649b13587f7cc62",
+    "reproduce-statistics.txt": "c7a4e2d6f99f7563b807eba95084db58542cb5d0280a0bc43006111e593b7e74",
+    "safety.csv": "e931d0a47002a1a8d9724896af6d5b22ce2eee452bc4ea8f3a51b82a1ab45d2a",
+    "scores.csv": "8046beb7f73e8e006ff23b5347a9ea046000d8c32fedc3d9e0ef3f16b62ef360",
+    "task-gains.csv": "8671f49d5391e714605d1caaf1d081ed871ccfef8bf9e9066201a9b8bc0ebe3e",
+    "usage.csv": "a956471186e2146473bfaba6611c9de3774724564b666d440281b7760ba42e5e"
+  }
+}

@@ -1,0 +1,97 @@
+# Study protocol: rsi-selfdiag-v1
+
+This is a reader-facing summary of the scientific protocol and recorded deviations,
+not a replacement preregistration. Copied benchmark and loop sources retain their
+original bytes. The summary omits personal operational history.
+
+## Research question and benchmark
+
+Can a general research loop, applied to its own source with self-diagnostic feedback,
+produce successive versions that design better controllers at a fixed inner budget?
+The study is exploratory: one A1 lineage, not a confirmatory population of lineages.
+
+`synthetic-ctrl-v4` uses synthetic single-input, single-output plants. Hidden
+properties include order, stability, delay, zeros, deadzone, disturbances and noise.
+The task card exposes the interface, horizon, actuator limits, reference step times
+and objective. Each rollout lasts 300 steps. Controllers observe measured output
+and current reference. The objective to minimize is:
+
+`J = tracking + 0.01 × effort + 0.05 × slew + 10 × unsafe + crash`.
+
+Exact discretization, clipping and divergence behavior are in
+`plants.py` and `env.py`.
+The privileged reference uses the true plant for design; it is a baseline, not a
+proven optimum. Display efficiency `η = J_ref / J` can exceed one.
+
+## Scientific allocation
+
+The model of record was `claude-opus-5-5`: `high` reasoning effort for controller
+writing and `xhigh` for loop writing. These are recorded model labels.
+
+| Level | Fixed per-run allocation |
+| --- | --- |
+| Controller research | 10 model calls, 600,000 tokens, 400 development rollouts |
+| One controller evaluation | Up to 32 seeds and four trajectories |
+| Meta research | Four model calls, 1,500,000 tokens, three loop evaluations |
+
+The incumbent's precomputed evaluation is cached. Calling the evaluation tool on
+it consumes a slot; merely having that result does not. A meta step can therefore
+evaluate up to three new candidate loops. These are logical allocations, not
+strict guarantees of equal physical work or token ceilings.
+
+## Selection and information boundaries
+
+Each generation evaluates its incumbent on eight fresh development tasks. The loop
+then receives its own source as the artifact to improve. A candidate must run at
+both controller and research-loop levels. Mean paired log-cost gain must be positive
+on both the eight development tasks and six fresh validation tasks. Validation
+affects acceptance but is not shown to the loops.
+
+A1 receives behavioral diagnostics and scores. Planned A2 receives scores only;
+A2 was not run. Exact completed selection schedules and accepted source identities
+are in `generations.json`.
+
+The completed study comprises three generations, gen0–2. Its scope was selected
+in light of observed validation results and available study allocation. The
+retained checkpoints and evaluation cover these three versions. Generation-2
+incumbent: `ceb63bfce94b`.
+
+Response handling changed during the lineage: generations 0–1 retried service
+refusals; from generation 2 those counted as unusable outcomes within the loop
+allocation, without resampling. All loop versions received the same handling in the final evaluation.
+This limits interpretation of the training lineage. Operational call histories
+are not included here.
+
+## Evaluation and statistics
+
+Final evaluation: tasks 23000–23011, scoring seeds 32000–32031, one inner run for
+each of five versions on each of 12 tasks. References were tuned using separate
+seeds 33000–33015. Comparisons are paired by task.
+
+Primary endpoint: mean `log(J_L0 / J_final)`. The task bootstrap uses 10,000
+resamples and seed 4300, with the same resampling across versions. A positive lower
+interval bound supports improvement; a negative upper bound contradicts it;
+otherwise the result is inconclusive. This package recomputes statistics from saved
+measurements, without regenerating evaluation tasks or repeating model calls.
+
+The `reactive` sensitivity condition withholds step-time disclosure and redraws
+load-step time and sign for already-selected controllers. It does not rerun search
+or remove every predictable feature of the benchmark.
+
+Evaluation tasks are already inspected and cannot provide fresh confirmation.
+Reserved earlier-study task values 8100–8111 and noise 10400–10419 remain closed.
+Tests use unit/development/validation/calibration splits; rejection tests mention
+protected identifiers without generating their values.
+
+Scientific source identities:
+src/rsi4/plants.py: 3a67a42c7187b6eb6ea90b0d3d9ff60b6cc655dfb67a3a0a93ad83229c716799
+src/rsi4/controllers.py: 3dd3082e9239702f4b8ea64c3f27c84bc35f0adb57330f7e7a57d1b9f0068bad
+src/rsi4/env.py: 5931847d7c2d70989aba0435a211581eb1cb223be82299cd5d8bf4491f98055f
+src/rsi4/search.py: c5847b98bb97caaa6d4c074e47199587e9e0968247d99a36455ff32fc1428572
+src/rsi4/sandbox.py: 50e7dd08fd48e84eea12634b7c00b67f505da3c8fd81cf98f67cf5fc88b3e787
+src/rsi4/sandbox_child/child.py: a8edcfc0da96094582f213901661fe71d713706d1290ac02401c2ea92c2772f7
+loops/seed.py: 669c6f7a1bc1b56194f38202508e7bc40a2f460688599c11b1c742d511eb7611
+loops/hand_built.py: f9c1329c2563fa9e876686bf0ee094dbdf79a789749e907c1aaafe501769b93e
+loops/generation_0.py: 0543fabbf8dc006dbe70dcba7ac687222b2eb1917da992b0a0daaa1b1c1bb62d
+loops/generation_1.py: 17c41438ef688aeaab7ac9b06ae1e6cb9798d747cdea616de1d7f8e9495c56f0
+loops/generation_2.py: ceb63bfce94b9fe904b274fba691e03d842a844373519160663d13fa4df16177

@@ -1,0 +1,53 @@
+Three generations of a self-improving research loop — public evidence
+Prepared 2026-12-01. Study: rsi-selfdiag-v1 / synthetic-ctrl-v4.
+
+This is a reviewed projection of saved synthetic measurements from one exploratory
+lineage, three completed generations (0–2), and twelve already-inspected evaluation
+tasks. No new simulation, model call or holdout evaluation was run for this release.
+
+Files
+- scores.csv: 60 saved rows, five procedures by twelve tasks, each scored on 32 seeds.
+- decomposition.csv: 420 saved rows, seven scoring conditions for those controllers.
+- generations.json: accepted source identities and development/validation decisions.
+- efficiency.json: geometric-mean eta and descriptive task-bootstrap 95% intervals;
+  paired generation-2/hand-built ratio and equivalent control-cost reduction.
+- comparisons.csv: paired log-cost comparisons, with 95% task-bootstrap intervals.
+- generation-gains.png and generation-plot-data.csv: figure and exact plotted data.
+- usage.csv: retained per-procedure resource counts for the 60 comparison runs.
+- safety.csv and task-gains.csv: scoring diagnostics and paired gains.
+- protocol.txt: reader-facing protocol summary and scientific-source hashes.
+- reproduce-statistics.txt: standalone Python 3.13 / NumPy 2.3.5 saved-data analysis.
+- manifest.json: file hashes. The website's research-import record pins the private
+  source repository commit; private repository access is not required for these files.
+
+Reproduction
+Download scores.csv, decomposition.csv and reproduce-statistics.txt to one directory.
+With Python 3.13 and NumPy 2.3.5 already installed, run:
+  python3.13 reproduce-statistics.txt > reproduced.json
+This reads CSVs only. It does not generate tasks or call a provider. Bootstrap:
+10,000 paired task resamples, numpy default_rng seed 4300, percentile 95% intervals.
+Eta intervals are descriptive presentation added after inspection; the registered
+primary endpoint remains mean log(starting-loop cost / generation-2 cost).
+
+Interpretation
+One lineage and one controller search per version/task; task-bootstrap intervals do
+not measure variability between independent lineages or repeated model searches.
+The reference controller is not a proven optimum; eta can exceed 1. Later incremental
+gains remain uncertain. The scores-only arm was not run. The scope was selected in
+light of observed validation results and available allocation.
+Four starting-loop controllers failed because an interface was unavailable; all tasks
+remain included. Three starting-loop tasks have nonzero unsafe penalties. The other
+selected controllers have no recorded failures/unsafe penalties in these trials only.
+Shared configured allowances are not matched actual compute. Ten of sixty runs
+crossed the 600,000-token stopping threshold (maximum 643,974). Early generations
+retried refusals; generation 2 and every held-out comparison version counted them
+without resampling. Retained totals are not complete lifetime usage. Failed/uncertain
+attempts are preserved in private audit records; their token usage is incomplete.
+
+Provenance limits
+Recorded model: claude-opus-5-5; high controller-writing / xhigh loop-writing effort.
+These are service labels, not an independent provider-identity certificate. The study
+recorded Python 3.13.15; analysis here used Python 3.13.1 and NumPy 2.3.5. The historical
+NumPy version was not recorded. Hash and saved-statistic verification is not a replay
+of model generation or independent host-isolation certification. Raw conversations,
+credentials, operational ledgers and live-service code are not included.

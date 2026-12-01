@@ -1,0 +1,46 @@
+{
+  "scores_sha256": "8046beb7f73e8e006ff23b5347a9ea046000d8c32fedc3d9e0ef3f16b62ef360",
+  "method": "Paired task bootstrap, 10000 resamples, default_rng seed 4300, percentile 95% intervals",
+  "scope": "Descriptive eta presentation added after results; registered log-cost endpoint unchanged. One lineage, 12 tasks; no new evaluation.",
+  "numpy_version": "2.3.5",
+  "procedures": {
+    "L0": {
+      "geometric_mean_eta": 0.2455181301687715,
+      "lower": 0.1219995553303644,
+      "upper": 0.46567214852984745
+    },
+    "L_H": {
+      "geometric_mean_eta": 0.7710784601034655,
+      "lower": 0.6322158126815738,
+      "upper": 0.8795961304128495
+    },
+    "g0": {
+      "geometric_mean_eta": 1.2871116335937356,
+      "lower": 1.0395402469129271,
+      "upper": 1.5109358896470613
+    },
+    "g1": {
+      "geometric_mean_eta": 1.2597363773146684,
+      "lower": 1.0499183793098836,
+      "upper": 1.5006876930091506
+    },
+    "g2": {
+      "geometric_mean_eta": 1.3882098533977565,
+      "lower": 1.1954352893563682,
+      "upper": 1.5866050901518534
+    }
+  },
+  "final_vs_hand_built": {
+    "eta_ratio": 1.8003483759765284,
+    "eta_ratio_ci": [
+      1.5781091127223763,
+      2.0397905634250564
+    ],
+    "geometric_mean_cost_reduction_fraction": 0.4445519470876912,
+    "cost_reduction_ci": [
+      0.3663302543922883,
+      0.5097535904270101
+    ],
+    "tasks_favoring_final": 12
+  }
+}
