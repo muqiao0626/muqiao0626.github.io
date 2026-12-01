@@ -21,7 +21,7 @@
 <p>The new benchmark contains synthetic plants with hidden properties such as dynamical order, delay, instability, nonlinear actuator behavior, disturbances and noise. A controller receives the measured output and target and chooses an action. Each simulated trial lasts 300 steps. Its objective combines tracking error, effort, changes in action, unsafe states and a crash penalty, with lower values being better. These are different tasks and a different artifact space from the earlier bounded PID-parameter searches, so their cost values should not be compared directly.</p>
 <p>The outer experiment gave a research loop its own source as the artifact to improve. A model could propose revised loop code, while the host retained the simulator, scoring, model settings, task allocation and acceptance gate. Candidate loops had to work at both levels: designing controllers and revising a research loop. Accepted code persisted into the next generation, and the experiment did not modify the underlying model's weights.</p>
 <p>Each generation used eight fresh development tasks and six fresh validation tasks. A proposed successor had to show a positive mean paired log-cost gain over its incumbent on both sets. Validation affected acceptance but was not shown to the loop. This was a positive-point-estimate gate, not a requirement that an uncertainty interval exclude zero.</p>
-<p>The configured inner allocation was ten model calls, 600,000 tokens and 400 development rollouts per controller-design run. A meta step allowed four calls, 1.5 million tokens and three loop-evaluation slots. These allocations define the opportunities provided. Actual token use and physical evaluation work differed substantially, as described below.</p>
+<p>Each controller-design run had the same configured limits on model calls, tokens and development rollouts. Each procedure-revision step had its own fixed allocation. The <a href="/assets/research-loop-v1/protocol.txt">protocol summary</a> records those limits. They define the opportunities provided. Actual resource use differed substantially, as described below.</p>
 <h2>Three accepted versions</h2>
 <table>
 <thead>
@@ -138,51 +138,8 @@
 <p>A registered sensitivity analysis re-scored already-selected controllers after withholding disclosed reference-step times and redrawing the load-step time and sign. Under this joint condition, called “reactive” in the records, generation-2-versus-seed gain was <strong>1.3285 [0.6951, 2.0331]</strong>, corresponding to about 3.8 times lower geometric-mean cost. Generation 2 versus generation 0 remained inconclusive: <strong>0.0393 [−0.0153, 0.1250]</strong>.</p>
 <p>The advantage over the starting loop persisted under this changed condition, although it was smaller. Because this check re-scores selected controllers rather than repeating their searches, it describes sensitivity to benchmark information rather than isolating the contribution of anticipation. The reference-step schedule itself remains fixed, and only its disclosure is removed. Repeating the searches with less predictable disturbances would test how broadly the learned procedure transfers.</p>
 <h2>Equal allowances, different resource use</h2>
-<p>The final evaluation supplied all versions with the same configured inner limits. They used them differently:</p>
-<table>
-<thead>
-<tr>
-<th>Procedure, twelve runs each</th>
-<th class="align-right">Recorded model replies</th>
-<th class="align-right">Recorded tokens</th>
-<th class="align-right">Development rollouts used during search</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Starting loop</td>
-<td class="align-right">120</td>
-<td class="align-right">768,928</td>
-<td class="align-right">888</td>
-</tr>
-<tr>
-<td>Generation 0</td>
-<td class="align-right">116</td>
-<td class="align-right">6,733,302</td>
-<td class="align-right">4,749</td>
-</tr>
-<tr>
-<td>Generation 1</td>
-<td class="align-right">114</td>
-<td class="align-right">7,007,777</td>
-<td class="align-right">4,782</td>
-</tr>
-<tr>
-<td>Generation 2</td>
-<td class="align-right">113</td>
-<td class="align-right">6,640,812</td>
-<td class="align-right">4,781</td>
-</tr>
-<tr>
-<td>Hand-built loop</td>
-<td class="align-right">24</td>
-<td class="align-right">254,143</td>
-<td class="align-right">4,272</td>
-</tr>
-</tbody>
-</table>
-<p>These rollout totals exclude final scoring and reference construction. The evolved loops used more of the available search budget than the starting loop and substantially more tokens than the hand-built loop. These are performance gains under shared configured allowances. Matching actual computation is a priority for the next comparison.</p>
-<p>Ten of the sixty runs exceeded the nominal 600,000-token limit, and the largest recorded run used 643,974. The host checked accumulated usage before a call, allowing a final response to cross the threshold. The call and development-rollout counts remained within their declared limits in these sixty records. The token allowance must be described as a stopping threshold rather than a hard ceiling.</p>
+<p>The final evaluation supplied all versions with the same configured inner limits. The evolved loops used more of the available simulation budget than the starting loop and substantially more tokens than the hand-built loop. The <a href="/assets/research-loop-v1/usage.csv">resource-use table</a> retains the recorded calls, tokens and development rollouts for each procedure.</p>
+<p>These are performance gains under shared configured allowances. Matching actual computation is a priority for the next comparison. Ten of the sixty runs exceeded the nominal token limit because the host checked accumulated usage before a call, allowing its response to cross the threshold. The call and development-rollout counts remained within their declared limits. The token allowance was therefore a stopping threshold rather than a hard ceiling. Exact limits, observed usage and accounting qualifications are retained in the <a href="/assets/research-loop-v1/readme.txt">technical evidence guide</a>.</p>
 <h2>A foundation for the next study</h2>
 <p>The encouraging result is concrete: a research procedure received its own source, proposed an accepted successor, and that successor participated in later revisions. The resulting procedure produced controllers that outperformed both the minimal starting loop and a hand-built comparison on the saved evaluation tasks. The first revision introduced a more capable way to investigate the plant, tune designs and learn from errors.</p>
 <p>The central open question is whether that ability to improve can itself become more effective over successive revisions. This study follows one lineage, and its later incremental gains remain uncertain. The planned scores-only control was not run, and the hand-built comparison does not isolate successor authorship as a fixed-improver lineage would. Those are the important boundaries around the current result.</p>

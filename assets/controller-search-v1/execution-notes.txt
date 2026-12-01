@@ -1,0 +1,22 @@
+Initial controller-search study: technical execution notes
+
+This preserves execution details moved from the public essay on 2026-12-01.
+The recorded model label for A-live-proposer, search seed 2000, was
+gemini-4-argon-high. The no-history comparison used the same recorded model
+configuration. These are historical service labels, not independently
+authenticated provider identities.
+
+The historical record reports 19 calls and approximately 17,959 tokens for
+the history-aware run, with $0 marginal API spend under an included subscription.
+This review verifies saved local records, not provider identity or billing.
+These figures do not estimate the general monetary cost of repeating the study.
+Twenty candidate evaluations match simulator budgets, not total compute,
+model calls, elapsed time or prior knowledge.
+
+Presentation update: model names in figure labels were replaced with neutral
+method names. All 13 original plots first reproduced byte-for-byte from saved
+CSV inputs; only three plots changed when label substitutions were applied.
+All measurements, axes, intervals and numeric plot annotations are unchanged.
+No simulation, model call, bootstrap analysis or holdout evaluation ran for this
+editorial update. The original one-search evidence and incomplete ten-search
+confirmatory comparison retain their stated limitations.

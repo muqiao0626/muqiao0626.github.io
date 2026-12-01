@@ -28,3 +28,11 @@ resampling five repetition indices and 30 holdout noise-seed blocks with
 replacement. Two-sided 97.5% intervals implement the registered Bonferroni
 adjustment for two primary comparisons. Five searches limit precision.
 Holdout seeds 5000..5029 have already been inspected and are locked.
+
+Execution provenance retained with the technical evidence
+The recorded model label was gemini-4-argon-high. Five separately initialized
+conversations used the same configuration and instructions, with no shared search
+history. Historical execution records report zero marginal spend under the session
+quota; this is not a general reproduction cost estimate. Saved-response replay
+reproduces the recorded evaluations, not model generation. The records do not
+independently authenticate model/provider identity, session isolation or billing.
