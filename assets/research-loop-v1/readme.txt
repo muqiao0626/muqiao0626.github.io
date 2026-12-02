@@ -5,20 +5,47 @@ This is a reviewed projection of saved synthetic measurements from one explorato
 lineage, three completed generations (0–2), and twelve already-inspected evaluation
 tasks. No new simulation, model call or holdout evaluation was run for this release.
 
-Files
-- scores.csv: 60 saved rows, five procedures by twelve tasks, each scored on 32 seeds.
-- decomposition.csv: 420 saved rows, seven scoring conditions for those controllers.
-- generations.json: accepted source identities and development/validation decisions.
-- efficiency.json: geometric-mean eta and descriptive task-bootstrap 95% intervals;
-  paired generation-2/hand-built ratio and equivalent control-cost reduction.
-- comparisons.csv: paired log-cost comparisons, with 95% task-bootstrap intervals.
-- generation-gains.png and generation-plot-data.csv: figure and exact plotted data.
-- usage.csv: retained per-procedure resource counts for the 60 comparison runs.
-- safety.csv and task-gains.csv: scoring diagnostics and paired gains.
-- protocol.txt: reader-facing protocol summary and scientific-source hashes.
-- reproduce-statistics.txt: standalone Python 3.13 / NumPy 2.3.5 saved-data analysis.
-- manifest.json: file hashes. The website's research-import record pins the private
-  source repository commit; private repository access is not required for these files.
+Files and download addresses
+All addresses are public; no private repository access is required.
+
+protocol.txt — Study design, source identities and methodological qualifications.
+https://muqiao0626.github.io/assets/research-loop-v1/protocol.txt
+
+efficiency.json — Geometric-mean eta, descriptive 95% intervals and paired hand-built comparison.
+https://muqiao0626.github.io/assets/research-loop-v1/efficiency.json
+
+scores.csv — 60 saved scoring rows: five procedures across twelve tasks.
+https://muqiao0626.github.io/assets/research-loop-v1/scores.csv
+
+decomposition.csv — 420 saved rows covering seven scoring conditions.
+https://muqiao0626.github.io/assets/research-loop-v1/decomposition.csv
+
+comparisons.csv — Paired log-cost comparisons and 95% task-bootstrap intervals.
+https://muqiao0626.github.io/assets/research-loop-v1/comparisons.csv
+
+task-gains.csv — Per-task control-cost gains.
+https://muqiao0626.github.io/assets/research-loop-v1/task-gains.csv
+
+generations.json — Accepted source identities and development/validation decisions.
+https://muqiao0626.github.io/assets/research-loop-v1/generations.json
+
+usage.csv — Per-procedure calls, tokens and development rollouts.
+https://muqiao0626.github.io/assets/research-loop-v1/usage.csv
+
+safety.csv — Scoring diagnostics.
+https://muqiao0626.github.io/assets/research-loop-v1/safety.csv
+
+generation-gains.png — Two-panel diagnostic figure.
+https://muqiao0626.github.io/assets/research-loop-v1/generation-gains.png
+
+generation-plot-data.csv — Exact plotted data.
+https://muqiao0626.github.io/assets/research-loop-v1/generation-plot-data.csv
+
+reproduce-statistics.txt — Standalone Python 3.13 / NumPy 2.3.5 saved-data analysis.
+https://muqiao0626.github.io/assets/research-loop-v1/reproduce-statistics.txt
+
+manifest.json — SHA-256 hashes of this guide and the supporting files.
+https://muqiao0626.github.io/assets/research-loop-v1/manifest.json
 
 Reproduction
 Download scores.csv, decomposition.csv and reproduce-statistics.txt to one directory.
