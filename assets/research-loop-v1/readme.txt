@@ -70,11 +70,3 @@ crossed the 600,000-token stopping threshold (maximum 643,974). Early generation
 retried refusals; generation 2 and every held-out comparison version counted them
 without resampling. Retained totals are not complete lifetime usage. Failed/uncertain
 attempts are preserved in private audit records; their token usage is incomplete.
-
-Provenance limits
-Recorded model: claude-opus-5-5; high controller-writing / xhigh loop-writing effort.
-These are service labels, not an independent provider-identity certificate. The study
-recorded Python 3.13.15; analysis here used Python 3.13.1 and NumPy 2.3.5. The historical
-NumPy version was not recorded. Hash and saved-statistic verification is not a replay
-of model generation or independent host-isolation certification. Raw conversations,
-credentials, operational ledgers and live-service code are not included.
