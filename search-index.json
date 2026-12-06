@@ -40,6 +40,11 @@
     "url": "https://muqiao0626.github.io/writing/ai-that-actually-works/"
   },
   {
+    "title": "From Hebbian Learning to Modern Attention",
+    "summary": "Linear attention writes associations with the same algebra as classical learning rules, which turns conditioning experiments into tests for AI memory.",
+    "url": "https://muqiao0626.github.io/writing/from-hebbian-learning-to-modern-attention/"
+  },
+  {
     "title": "Three generations of a self-improving research loop",
     "summary": "After three generations, a research loop reached geometric-mean reference-normalized efficiency η of 1.388, compared with 0.771 for a hand-built loop. The result offers a concrete starting point for studying how research procedures can improve through their own revisions.",
     "url": "https://muqiao0626.github.io/writing/three-generations-of-a-self-improving-research-loop/"
