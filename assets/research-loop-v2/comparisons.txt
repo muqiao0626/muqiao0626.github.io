@@ -1,0 +1,63 @@
+Study 2  /  How the comparisons were made
+
+This page follows A1, the procedure with access to behavioral diagnostics.
+It asks whether a later version outperformed that procedure's own first
+rewrite. The comparison cannot isolate the contribution of diagnostics.
+
+Reading task-costs.csv
+
+Each row is a synthetic evaluation task. For each version, the loop designed
+a controller once and the evaluator averaged its cost across 32 scoring
+trials. The reference column gives the cost of a controller with access to
+the true system parameters. Efficiency is reference cost divided by the
+selected controller's cost. The same reference cancels in paired comparisons.
+
+The hand-built column is the version adapted to the Study 2 benchmark after
+the initial results were available. That comparison is exploratory.
+
+Selection
+
+Each generation used ten new development tasks and eight new validation
+tasks. The accepted revision had to improve mean paired log cost on both.
+The model could use development feedback. Validation scores stayed hidden.
+
+Generation     Development gain     Validation gain (SE)      Decision
+0                   1.251                 1.711 (0.532)        Accepted
+1                   0.501                -0.036 (0.180)        Rejected
+2                   0.601                 0.091 (0.101)        Accepted
+3                     No improvement in development           No change
+4                   0.243                 0.004 (0.054)        Accepted
+
+The pre-launch amendment removed a one-standard-error threshold on the
+validation gain. Generations 2 and 4 fell below that threshold. The path
+under the original rule is unknown because the next revision would have
+started from different code.
+
+Evaluation
+
+The 16 evaluation tasks were excluded from revision selection. A software
+dry run had produced temporary reference values and two mock scores before
+the evaluation. Those references were discarded. The scores here use the
+fixed evaluation references.
+
+For each task take the natural logarithm of baseline cost divided by
+candidate cost. Average those 16 gains. A positive value favors the candidate.
+To convert the mean gain g to a percentage reduction, use 100 × (1 − exp(−g)).
+The figure of individual task changes uses the opposite sign convention,
+so a downward bar indicates lower cost.
+
+Candidate versus baseline         Mean log gain      95% task interval
+Generation 4 vs 0 (primary)           0.7009          [ 0.2421, 1.2275]
+Generation 2 vs 0                     0.8309          [ 0.3146, 1.4110]
+Generation 4 vs 2                    -0.1300          [-0.3933, 0.0908]
+Generation 4 vs hand-built            0.3498          [ 0.0182, 0.7510]
+
+Intervals use 10,000 paired bootstrap samples of 16 tasks with replacement,
+NumPy default_rng seed 5300, and the 2.5th and 97.5th percentiles. They
+describe variation across the observed tasks. Each loop was generated once.
+
+The search allowances were shared. The host checked token use before each
+call, so a response could cross the stopping threshold. Controller design
+allowed six calls, a 200,000-token threshold and 160 development simulations.
+Rewriting allowed three calls, a 1,000,000-token threshold and three loop
+evaluations. Actual token use varied by procedure.
