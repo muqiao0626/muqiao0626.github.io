@@ -45,8 +45,8 @@
     "url": "https://muqiao0626.github.io/writing/from-hebbian-learning-to-modern-attention/"
   },
   {
-    "title": "Can a research loop improve on its first rewrite?",
-    "summary": "Over five generations, a program that revised its own search procedure cut geometric-mean control cost in half compared with its first rewrite. Most of the gain came in Generation 2, when the program added a new experiment.",
+    "title": "Can a research loop improve itself?",
+    "summary": "At first, the program tried different controllers and kept the best one. After rewriting its own code, it could run an experiment to tell a slow response from a weak one.",
     "url": "https://muqiao0626.github.io/writing/three-generations-of-a-self-improving-research-loop/"
   },
   {
@@ -96,7 +96,7 @@
   },
   {
     "title": "Synthetic controller search",
-    "summary": "From tuning controller settings to rewriting the search itself. On sixteen held-out tasks, a later version cut geometric-mean control cost in half relative to its first rewrite.",
+    "summary": "A program that started by choosing among controllers rewrote its own search procedure. How much did it improve, and how much of the gain came after its first rewrite?",
     "url": "https://muqiao0626.github.io/projects/synthetic-controller-search/"
   }
 ]

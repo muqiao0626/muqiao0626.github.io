@@ -12,6 +12,12 @@ trials. The reference column gives the cost of a controller with access to
 the true system parameters. Efficiency is reference cost divided by the
 selected controller's cost. The same reference cancels in paired comparisons.
 
+The starting_loop column records the original program before any rewrite.
+Generation 0 was the first accepted rewrite. The comparison with the
+starting loop is secondary. To reproduce the efficiency figure, divide
+reference by each procedure's cost within each row, take the natural log
+of each ratio, then exponentiate the mean of those 16 log ratios.
+
 The hand-built column is the version adapted to the Study 2 benchmark after
 the initial results were available. That comparison is exploratory.
 
@@ -48,6 +54,7 @@ so a downward bar indicates lower cost.
 
 Candidate versus baseline         Mean log gain      95% task interval
 Generation 4 vs 0 (primary)           0.7009          [ 0.2421, 1.2275]
+Generation 4 vs starting loop         2.0275          [ 1.5414, 2.5793]
 Generation 2 vs 0                     0.8309          [ 0.3146, 1.4110]
 Generation 4 vs 2                    -0.1300          [-0.3933, 0.0908]
 Generation 4 vs hand-built            0.3498          [ 0.0182, 0.7510]
